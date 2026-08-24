@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAT 2027 — My Workspace</title>
+<style>
+:root{
+ --bg:#f7f7f5;--surface:#fff;--soft:#fafaf9;--text:#242424;--muted:#787774;
+ --border:#e5e5e2;--dark:#30302f;--green:#4f7d5a;--greenSoft:#eaf3ec;
+ --blue:#58749a;--red:#a65b5b;--orange:#a47745;--purple:#78658f;
+ --radius:10px;--shadow:0 1px 2px rgba(0,0,0,.04)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1250px;margin:auto;padding:24px 24px 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.nmark{width:28px;height:28px;border:2px solid var(--text);border-radius:5px;display:grid;place-items:center;font-weight:800;font-family:Georgia,serif}
+.nav{display:flex;gap:5px;flex-wrap:wrap}.nav button,.ghost{border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 11px;border-radius:6px;font-size:12px}
+.nav button:hover,.nav button.active,.ghost:hover{background:var(--surface);border-color:var(--border);color:var(--text)}
+.hero{min-height:300px;border:1px solid #30302f;border-radius:13px;padding:32px;color:white;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.12),transparent 20%),linear-gradient(120deg,#292927,#383835 55%,#1f1f1e);display:flex;flex-direction:column;justify-content:space-between}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-100px;top:-130px;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.018)}
+.eyebrow{color:#c9c9c5;font-size:12px;letter-spacing:.04em}.hero h1{margin:4px 0 0;font-family:Georgia,serif;font-size:clamp(30px,5vw,53px);font-weight:500;letter-spacing:-.03em}.hero-sub{margin:8px 0;color:#bdbdb8;font-family:Georgia,serif;font-style:italic;font-size:15px}.date-pill{display:inline-block;margin-top:20px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);padding:6px 11px;border-radius:20px;color:#ddd;font-size:12px}.quote{color:#d0d0cc;font-family:Georgia,serif;font-size:15px;position:relative;z-index:1}
+.section{margin-top:34px}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:13px}.title{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:0}.caption{color:var(--muted);font-size:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.subject{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;border-top:3px solid var(--border)}.qa{border-top-color:var(--green)}.dilr{border-top-color:var(--red)}.varc{border-top-color:var(--blue)}.subject-name{font-family:Georgia,serif;font-size:18px}.target{width:100%;min-height:65px;resize:vertical;border:0;background:transparent;outline:0;color:var(--text);font-size:13px}.target::placeholder{color:#aaa}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.done{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:6px 10px;border-radius:6px;font-size:12px}.done.doneNow{background:var(--greenSoft);border-color:#c6dccb;color:var(--green)}
+.countGrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}.bigStat,.mini{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}.count{font-size:42px;font-weight:600;letter-spacing:-.04em}.label{color:var(--muted);font-size:12px}.exam{margin-top:14px;display:flex;gap:8px;align-items:center}.exam input,.hours{border:1px solid var(--border);background:var(--soft);border-radius:6px;padding:6px 8px;color:var(--text)}.mini .num{font-size:28px;font-weight:600;margin-top:7px}
+.ring{--p:0%;width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--ring,var(--text)) var(--p),#e8e8e5 0);display:grid;place-items:center;margin:3px auto 15px;position:relative}.ring:after{content:"";position:absolute;width:84px;height:84px;border-radius:50%;background:var(--surface)}.ring span{position:relative;z-index:1;font-weight:600}.progress{text-align:center;min-height:210px}.range{width:100%}.bar{width:100%;height:9px;border-radius:20px;background:#e9e9e6;overflow:hidden}.fill{height:100%;width:0;border-radius:inherit;transition:width .25s}.greenFill{background:var(--green)}.blueFill{background:var(--blue)}.purpleFill{background:var(--purple)}.barLabel{display:flex;justify-content:space-between;margin-bottom:7px;font-size:12px}
+.habitGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.habitRow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eeeeeb}.habitRow:last-child{border:0}.habitRow input{appearance:none;width:17px;height:17px;border:1px solid #c9c9c4;border-radius:4px;position:relative;flex-shrink:0}.habitRow input:checked{background:var(--green);border-color:var(--green)}.habitRow input:checked:after{content:"✓";color:white;font-size:11px;position:absolute;left:3px;top:-1px}.habitName{font-size:13px;flex:1}.habitSub{font-size:11px;color:var(--muted)}.hoursBox{display:flex;align-items:center;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid var(--border)}
+.score{margin-top:15px;padding:14px;border-radius:8px;background:var(--soft)}.scoreBig{font-size:27px;font-weight:600}.scoreStatus{font-size:12px;color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.weekDay{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:10px 5px;text-align:center}.weekName{font-size:10px;color:var(--muted);text-transform:uppercase}.dot{width:25px;height:25px;margin:8px auto;border-radius:50%;background:#e8e8e5;display:grid;place-items:center;font-size:11px}.good{background:var(--greenSoft);color:var(--green)}.partial{background:#f8f1e7;color:var(--orange)}.bad{background:#f8eeee;color:var(--red)}.weekScore{font-size:11px;color:var(--muted)}
+.summary{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.summaryBox{background:var(--soft);border:1px solid var(--border);border-radius:7px;padding:12px}.summaryNum{font-size:20px;font-weight:600}.summaryLabel{font-size:10px;color:var(--muted)}
+.calControls{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.calControls button{border:1px solid var(--border);background:var(--surface);padding:7px 11px;border-radius:6px;color:var(--muted)}.calTitle{font-family:Georgia,serif;font-size:20px}.calWeek,.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calWeek{margin-bottom:6px}.calWeek div{text-align:center;color:var(--muted);font-size:10px;text-transform:uppercase}.calDay{min-height:92px;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:7px;cursor:pointer}.calDay:hover{border-color:#bdbdb7}.calDay.empty{background:transparent;border-color:transparent;cursor:default}.calDay.today{box-shadow:inset 0 0 0 1px var(--text)}.calDots{display:flex;gap:4px;margin-top:9px}.calDot{width:6px;height:6px;border-radius:50%;background:#d6d6d2}.calDot.done{background:var(--green)}.calScore{font-size:10px;color:var(--muted);margin-top:8px}.notes{width:100%;min-height:150px;resize:vertical;border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:15px;outline:0;color:var(--text);line-height:1.7}
+.button{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 12px;border-radius:6px;font-size:12px}.button:hover{background:var(--soft)}
+/* customization */
+#customPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:50;padding:20px;overflow:auto}.modal{max-width:760px;margin:30px auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.15)}.modalHead{display:flex;justify-content:space-between;align-items:center}.modal h2{font-family:Georgia,serif;font-weight:500}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}.field input,.field textarea{border:1px solid var(--border);background:var(--soft);border-radius:7px;padding:8px;color:var(--text);outline:0}.field textarea{min-height:70px;resize:vertical}.habitEditor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.modalActions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.danger{color:#9a4c4c}.toast{position:fixed;right:20px;bottom:20px;background:#272725;color:white;padding:9px 13px;border-radius:7px;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;z-index:80}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.grid3,.grid4,.countGrid{grid-template-columns:1fr 1fr}.habitGrid{grid-template-columns:1fr}}
+@media(max-width:650px){.app{padding:18px 12px 50px}.topbar{align-items:flex-start;flex-direction:column}.nav{width:100%;overflow-x:auto;flex-wrap:nowrap}.hero{min-height:260px;padding:24px}.grid3,.grid4,.countGrid{grid-template-columns:1fr}.week{overflow-x:auto;grid-template-columns:repeat(7,minmax(55px,1fr))}.summary{grid-template-columns:1fr 1fr}.calDay{min-height:65px}.calDots{display:none}.formGrid,.habitEditor{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="nmark">N</div><span id="brandText">my CAT workspace</span></div>
+ <nav class="nav">
+  <button class="active" onclick="scrollToId('home')">Home</button>
+  <button onclick="scrollToId('daily')">Daily</button>
+  <button onclick="scrollToId('progress')">Syllabus</button>
+  <button onclick="scrollToId('weekly')">Weekly</button>
+  <button onclick="scrollToId('calendar')">Calendar</button>
+  <button onclick="openCustomize()">⚙ Customize</button>
+ </nav>
+</header>
+
+<section id="home" class="hero">
+ <div><div class="eyebrow" id="heroEyebrow">my CAT 2027 workspace</div><h1 id="heroTitle">getting closer to MBA life</h1><div class="hero-sub" id="heroSubtitle">a little place to keep showing up.</div><div class="date-pill" id="heroDate"></div></div>
+ <div class="quote" id="heroQuote">“Let today be unremarkable and still count.”</div>
+</section>
+
+<section class="section">
+ <div class="heading"><div><h2 class="title">⏳ CAT 2027 countdown</h2><div class="caption">Change your target date whenever you want.</div></div></div>
+ <div class="countGrid">
+  <div class="bigStat"><div class="label">TIME REMAINING</div><div class="count" id="daysRemaining">—</div><div class="label">days until target date</div><div class="exam"><span class="label">Target date</span><input type="date" id="examDate"></div></div>
+  <div class="mini"><div class="label">WEEKS LEFT</div><div class="num" id="weeksRemaining">—</div></div>
+  <div class="mini"><div class="label">MONTHS LEFT</div><div class="num" id="monthsRemaining">—</div></div>
+ </div>
+</section>
+
+<section id="daily" class="section">
+ <div class="heading"><div><h2 class="title">✦ today's targets</h2><div class="caption">Write the actual target, not just “study”.</div></div><button class="button" onclick="resetToday()">Reset today</button></div>
+ <div class="grid3" id="subjectGrid"></div>
+</section>
+
+<section id="progress" class="section">
+ <div class="heading"><div><h2 class="title">◷ syllabus progress</h2><div class="caption">Use the sliders to track topic completion.</div></div></div>
+ <div class="grid3" id="progressGrid"></div>
+ <div class="card" style="margin-top:14px"><div class="barLabel"><strong>Overall CAT preparation</strong><span id="overallPercent">0%</span></div><div class="bar"><div class="fill purpleFill" id="overallBar"></div></div></div>
+</section>
+
+<section class="section">
+ <div class="heading"><div><h2 class="title">🔥 daily CAT habits</h2><div class="caption">Customize these from ⚙ Customize.</div></div></div>
+ <div class="habitGrid">
+  <div class="card" id="habitList"></div>
+  <div class="card"><div style="font-family:Georgia,serif;font-size:18px">Today's productivity</div><div class="score"><div class="scoreBig" id="dailyScore">0%</div><div class="scoreStatus" id="dailyStatus">Start showing up.</div><div style="margin-top:13px"><div class="bar"><div class="fill greenFill" id="dailyBar"></div></div></div></div><div style="margin-top:18px"><div class="barLabel"><span>Core CAT targets</span><span id="coreCount">0 / 3</span></div><div class="bar"><div class="fill blueFill" id="coreBar"></div></div></div><div style="margin-top:18px;color:var(--muted);font-size:12px"><strong style="color:var(--text)">Productive day</strong> = meaningful CAT work, not simply time at a desk.</div></div>
+ </div>
+</section>
+
+<section id="weekly" class="section">
+ <div class="heading"><div><h2 class="title">✦ this week's consistency</h2><div class="caption">Your daily scores appear here automatically.</div></div></div>
+ <div class="card"><div class="week" id="weekDays"></div><div class="summary"><div class="summaryBox"><div class="summaryNum" id="weeklyAverage">0%</div><div class="summaryLabel">average productivity</div></div><div class="summaryBox"><div class="summaryNum" id="productiveDays">0 / 7</div><div class="summaryLabel">productive days</div></div><div class="summaryBox"><div class="summaryNum" id="weeklyHours">0h</div><div class="summaryLabel">study hours</div></div><div class="summaryBox"><div class="summaryNum" id="weeklyStatus">—</div><div class="summaryLabel">week status</div></div></div></div>
+</section>
+
+<section id="calendar" class="section">
+ <div class="heading"><div><h2 class="title">◷ calendar</h2><div class="caption">Your preparation history, day by day.</div></div></div>
+ <div class="card"><div class="calControls"><button onclick="changeMonth(-1)">← prev</button><div class="calTitle" id="calTitle">—</div><button onclick="changeMonth(1)">next →</button></div><div class="calWeek"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div><div class="calGrid" id="calGrid"></div></div>
+</section>
+
+<section class="section">
+ <div class="heading"><div><h2 class="title">📝 today's reflection</h2><div class="caption">What went well, what went wrong, and what matters tomorrow?</div></div></div>
+ <textarea class="notes" id="notes" placeholder="Write your reflection..." oninput="saveToday()"></textarea>
+</section>
+
+<section class="section" style="text-align:center;color:var(--muted);font-family:Georgia,serif;font-style:italic;font-size:13px">✦ the interesting life needs boring repetitions too. ✦</section>
+</div>
+
+<div id="customPanel">
+ <div class="modal">
+  <div class="modalHead"><div><h2 style="margin:0">Customize your dashboard</h2><div class="caption">Change the labels and habits without editing code.</div></div><button class="ghost" onclick="closeCustomize()">✕</button></div>
+  <div class="formGrid" style="margin-top:18px">
+   <div class="field"><label>Workspace name</label><input id="cBrand"></div>
+   <div class="field"><label>Hero eyebrow</label><input id="cEyebrow"></div>
+   <div class="field full"><label>Main title</label><input id="cTitle"></div>
+   <div class="field full"><label>Subtitle</label><input id="cSubtitle"></div>
+   <div class="field full"><label>Quote</label><textarea id="cQuote"></textarea></div>
+  </div>
+  <h3 style="font-family:Georgia,serif;font-weight:500;margin:22px 0 8px">Subjects</h3>
+  <div class="formGrid">
+   <div class="field"><label>Subject 1</label><input id="cSub1"></div>
+   <div class="field"><label>Subject 2</label><input id="cSub2"></div>
+   <div class="field"><label>Subject 3</label><input id="cSub3"></div>
+   <div class="field"><label>Topics per subject</label><input id="cTopics" type="number" min="1" max="100"></div>
+  </div>
+  <h3 style="font-family:Georgia,serif;font-weight:500;margin:22px 0 8px">Daily habits</h3>
+  <div class="habitEditor" id="habitEditor"></div>
+  <div class="modalActions">
+   <button class="button danger" onclick="restoreDefaults()">Restore defaults</button>
+   <button class="button" onclick="exportData()">Export data</button>
+   <button class="button" onclick="document.getElementById('importFile').click()">Import data</button>
+   <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)">
+   <button class="button" onclick="closeCustomize()">Cancel</button>
+   <button class="button" style="background:#272725;color:white" onclick="applyCustomize()">Save changes</button>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast">Saved</div>
+
+<script>
+const KEY="cat2027_dashboard_editable_v2";
+const defaults={
+ brand:"my CAT workspace",eyebrow:"my CAT 2027 workspace",title:"getting closer to MBA life",
+ subtitle:"a little place to keep showing up.",quote:"“Let today be unremarkable and still count.”",
+ subjects:["Quant","DILR","VARC"],topics:10,
+ habits:[
+  {id:"revision",name:"Revision",sub:"formulas, concepts or previous mistakes"},
+  {id:"practice",name:"Question practice",sub:"actually solve, don't just watch"},
+  {id:"errorlog",name:"Error log",sub:"analyze why mistakes happened"},
+  {id:"reading",name:"Reading",sub:"newspaper / article / long-form reading"}
+ ],
+ examDate:"2027-11-28",syllabus:{0:0,1:0,2:0},days:{}
+};
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||structuredClone(defaults);
+state=mergeDefaults(state);
+let calDate=new Date();
+
+function mergeDefaults(s){
+ if(!s.subjects)s.subjects=[...defaults.subjects];
+ if(!s.habits)s.habits=structuredClone(defaults.habits);
+ if(!s.days)s.days={};
+ if(!s.syllabus)s.syllabus={0:0,1:0,2:0};
+ if(!s.topics)s.topics=10;if(!s.examDate)s.examDate=defaults.examDate;
+ ["brand","eyebrow","title","subtitle","quote"].forEach(k=>{if(!s[k])s[k]=defaults[k]});
+ return s;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function pad(n){return String(n).padStart(2,"0")}
+function key(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function today(){return key(new Date())}
+function dayData(k){
+ if(!state.days[k])state.days[k]={targets:["","",""],done:[false,false,false],habits:{},hours:0,notes:""};
+ const d=state.days[k];
+ if(!d.targets)d.targets=["","",""];if(!d.done)d.done=[false,false,false];if(!d.habits)d.habits={};
+ state.habits.forEach(h=>{if(typeof d.habits[h.id]!=="boolean")d.habits[h.id]=false});
+ return d;
+}
+function score(k){
+ const d=dayData(k);let s=0;
+ d.done.forEach(x=>{if(x)s+=15});
+ const weights=[10,20,10,5];state.habits.forEach((h,i)=>{if(d.habits[h.id])s+=weights[i]||5});
+ s+=Math.min((Number(d.hours)||0)/3,1)*10;return Math.round(s);
+}
+function status(s){if(s>=85)return"🔥 Excellent — you showed up properly.";if(s>=70)return"🟢 Productive day — keep going.";if(s>=50)return"🟡 Partial day — tomorrow is another chance.";if(s>0)return"🔴 Light day — don't let it become a pattern.";return"Start showing up."}
+function renderSubjects(){
+ const g=document.getElementById("subjectGrid");g.innerHTML="";
+ const colors=["qa","dilr","varc"],d=dayData(today());
+ state.subjects.forEach((name,i)=>{
+  const el=document.createElement("div");el.className=`card subject ${colors[i]}`;
+  el.innerHTML=`<div><div class="subject-name">${esc(name)}</div><textarea class="target" id="target${i}" placeholder="e.g. specific topics, questions or sets..." oninput="saveToday()">${esc(d.targets[i]||"")}</textarea></div><div class="actions"><button class="done ${d.done[i]?"doneNow":""}" id="done${i}" onclick="toggleSubject(${i})">${d.done[i]?"✓ done for today":"mark done"}</button><span class="caption">${d.done[i]?"completed":"pending"}</span></div>`;
+  g.appendChild(el);
+ });
+}
+function renderHabits(){
+ const box=document.getElementById("habitList"),d=dayData(today());box.innerHTML="";
+ state.habits.forEach(h=>{
+  box.innerHTML+=`<div class="habitRow"><input type="checkbox" id="habit_${h.id}" ${d.habits[h.id]?"checked":""} onchange="saveHabit('${h.id}')"><div class="habitName">${esc(h.name)}<div class="habitSub">${esc(h.sub)}</div></div></div>`;
+ });
+ box.innerHTML+=`<div class="hoursBox"><span style="font-size:13px">⏱️ Focused study</span><input class="hours" type="number" id="hours" min="0" max="24" step=".5" placeholder="hours" value="${d.hours||""}" onchange="saveToday()"><span class="caption">hours</span></div>`;
+}
+function renderToday(){
+ const d=dayData(today());document.getElementById("notes").value=d.notes||"";
+ renderSubjects();renderHabits();updateScore();
+}
+function saveToday(){
+ const d=dayData(today());
+ state.subjects.forEach((_,i)=>{const x=document.getElementById("target"+i);if(x)d.targets[i]=x.value});
+ const h=document.getElementById("hours");if(h)d.hours=Number(h.value)||0;
+ d.notes=document.getElementById("notes").value;save();updateScore();renderWeekly();renderCalendar();toast();
+}
+function toggleSubject(i){const d=dayData(today());d.done[i]=!d.done[i];save();renderToday();renderWeekly();renderCalendar();toast()}
+function saveHabit(id){dayData(today()).habits[id]=document.getElementById("habit_"+id).checked;save();updateScore();renderWeekly();renderCalendar();toast()}
+function updateScore(){
+ const s=score(today()),d=dayData(today()),done=d.done.filter(Boolean).length;
+ document.getElementById("dailyScore").textContent=s+"%";document.getElementById("dailyStatus").textContent=status(s);
+ document.getElementById("dailyBar").style.width=s+"%";document.getElementById("coreCount").textContent=`${done} / 3`;document.getElementById("coreBar").style.width=(done/3*100)+"%";
+}
+function renderProgress(){
+ const g=document.getElementById("progressGrid");g.innerHTML="";let total=0;
+ state.subjects.forEach((name,i)=>{const v=Number(state.syllabus[i])||0,p=Math.round(v/state.topics*100);total+=p;
+  const el=document.createElement("div");el.className="card progress";el.innerHTML=`<div class="ring" style="--ring:var(--${i===0?"green":i===1?"red":"blue"});--p:${p}%"><span>${p}%</span></div><div style="font-family:Georgia,serif;font-size:17px">${esc(name)}</div><div class="caption">${v} / ${state.topics} topics</div><div style="margin-top:15px"><input class="range" type="range" min="0" max="${state.topics}" value="${v}" oninput="setSyllabus(${i},this.value)"></div>`;g.appendChild(el);
+ });let o=Math.round(total/3);document.getElementById("overallPercent").textContent=o+"%";document.getElementById("overallBar").style.width=o+"%";
+}
+function setSyllabus(i,v){state.syllabus[i]=Number(v);save();renderProgress();toast()}
+function renderCountdown(){document.getElementById("examDate").value=state.examDate;const e=new Date(state.examDate+"T23:59:59"),diff=Math.max(0,e-new Date()),days=Math.ceil(diff/86400000);document.getElementById("daysRemaining").textContent=days;document.getElementById("weeksRemaining").textContent=Math.floor(days/7);document.getElementById("monthsRemaining").textContent=Math.floor(days/30.44)}
+document.getElementById("examDate").addEventListener("change",e=>{state.examDate=e.target.value;save();renderCountdown();toast()});
+function startWeek(d){const x=new Date(d);x.setDate(x.getDate()-x.getDay());x.setHours(0,0,0,0);return x}
+function renderWeekly(){
+ const c=document.getElementById("weekDays");c.innerHTML="";let total=0,prod=0,hours=0;const s=startWeek(new Date());
+ for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);const sc=score(key(d));total+=sc;if(sc>=70)prod++;hours+=Number(dayData(key(d)).hours)||0;const el=document.createElement("div");el.className="weekDay";const cls=sc>=70?"good":sc>=50?"partial":sc>0?"bad":"";el.innerHTML=`<div class="weekName">${d.toLocaleDateString("en-IN",{weekday:"short"})}</div><div class="dot ${cls}">${sc>0?"✓":"·"}</div><div class="weekScore">${sc}%</div>`;c.appendChild(el)}
+ const avg=Math.round(total/7);document.getElementById("weeklyAverage").textContent=avg+"%";document.getElementById("productiveDays").textContent=prod+" / 7";document.getElementById("weeklyHours").textContent=Number(hours.toFixed(1))+"h";document.getElementById("weeklyStatus").textContent=avg>=85?"🔥 Excellent":avg>=70?"🟢 Good":avg>=50?"🟡 Mixed":total?"🔴 Weak":"—";
+}
+function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar()}
+function renderCalendar(){
+ const g=document.getElementById("calGrid");g.innerHTML="";const y=calDate.getFullYear(),m=calDate.getMonth();document.getElementById("calTitle").textContent=calDate.toLocaleDateString("en-IN",{month:"long",year:"numeric"});const first=new Date(y,m,1).getDay(),max=new Date(y,m+1,0).getDate();
+ for(let i=0;i<first;i++){const e=document.createElement("div");e.className="calDay empty";g.appendChild(e)}
+ for(let n=1;n<=max;n++){const d=new Date(y,m,n),k=key(d),dd=dayData(k),sc=score(k),cell=document.createElement("div");cell.className="calDay"+(k===today()?" today":"");let dots="";for(let i=0;i<3;i++)dots+=`<span class="calDot ${dd.done[i]?"done":""}"></span>`;cell.innerHTML=`<div style="font-size:11px;font-weight:600">${n}</div><div class="calDots">${dots}</div><div class="calScore">${sc?sc+"%":""}</div>`;cell.onclick=()=>{if(k===today())scrollToId("daily");else toast("History is saved for this day")};g.appendChild(cell)}
+}
+function resetToday(){if(!confirm("Reset today's CAT targets and habits?"))return;delete state.days[today()];save();renderToday();renderWeekly();renderCalendar();toast("Today reset")}
+function renderHero(){document.getElementById("brandText").textContent=state.brand;document.getElementById("heroEyebrow").textContent=state.eyebrow;document.getElementById("heroTitle").textContent=state.title;document.getElementById("heroSubtitle").textContent=state.subtitle;document.getElementById("heroQuote").textContent=state.quote;document.getElementById("heroDate").textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}
+function openCustomize(){
+ document.getElementById("customPanel").style.display="block";
+ cBrand.value=state.brand;cEyebrow.value=state.eyebrow;cTitle.value=state.title;cSubtitle.value=state.subtitle;cQuote.value=state.quote;
+ cSub1.value=state.subjects[0];cSub2.value=state.subjects[1];cSub3.value=state.subjects[2];cTopics.value=state.topics;
+ const e=document.getElementById("habitEditor");e.innerHTML="";state.habits.forEach((h,i)=>e.innerHTML+=`<div class="field"><label>Habit ${i+1} name</label><input id="hn${i}" value="${esc(h.name)}"><label style="margin-top:4px">Small description</label><input id="hs${i}" value="${esc(h.sub)}"></div>`);
+}
+function closeCustomize(){document.getElementById("customPanel").style.display="none"}
+function applyCustomize(){
+ state.brand=cBrand.value.trim()||defaults.brand;state.eyebrow=cEyebrow.value.trim()||defaults.eyebrow;state.title=cTitle.value.trim()||defaults.title;state.subtitle=cSubtitle.value.trim()||defaults.subtitle;state.quote=cQuote.value.trim()||defaults.quote;
+ state.subjects=[cSub1.value.trim()||"Quant",cSub2.value.trim()||"DILR",cSub3.value.trim()||"VARC"];state.topics=Math.max(1,Number(cTopics.value)||10);
+ state.habits.forEach((h,i)=>{h.name=document.getElementById("hn"+i).value.trim()||h.name;h.sub=document.getElementById("hs"+i).value.trim()});
+ save();renderHero();renderToday();renderProgress();renderWeekly();renderCalendar();closeCustomize();toast("Dashboard updated")
+}
+function restoreDefaults(){if(!confirm("Restore dashboard labels and habits to the original defaults? Your study history will not be deleted."))return;Object.assign(state,{brand:defaults.brand,eyebrow:defaults.eyebrow,title:defaults.title,subtitle:defaults.subtitle,quote:defaults.quote,subjects:[...defaults.subjects],topics:10,habits:structuredClone(defaults.habits)});save();renderHero();renderToday();renderProgress();renderWeekly();renderCalendar();openCustomize();toast("Defaults restored")}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cat2027-dashboard-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup exported")}
+function importData(ev){const file=ev.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{state=mergeDefaults(JSON.parse(r.result));save();renderHero();renderCountdown();renderToday();renderProgress();renderWeekly();renderCalendar();closeCustomize();toast("Backup imported")}catch{alert("That file is not a valid CAT dashboard backup.")}};r.readAsText(file)}
+function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
+let timer;function toast(msg="Saved"){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>t.classList.remove("show"),1200)}
+function esc(x){return String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+
+function init(){renderHero();renderCountdown();renderToday();renderProgress();renderWeekly();renderCalendar()}
+init();
+</script>
+</body>
+</html>
